@@ -50,27 +50,80 @@ nav button[aria-current="page"]{color:var(--ac);font-weight:600}nav svg{width:24
 <div id="app"></div>
 <nav aria-label="เมนูหลัก"><div id="nav"></div></nav>
 <script>
-const V=[
-{w:"Hello",t:"สวัสดี",e:"Hello, nice to meet you.",et:"สวัสดี ยินดีที่ได้รู้จัก"},
-{w:"Appointment",t:"นัดหมาย",e:"I have an appointment at ten.",et:"ฉันมีนัดตอนสิบโมง"},
-{w:"Delicious",t:"อร่อย",e:"This noodle soup is delicious.",et:"ก๋วยเตี๋ยวนี้อร่อย"},
-{w:"Reservation",t:"การจอง",e:"I have a reservation for two.",et:"ฉันจองไว้สองที่"},
-{w:"Borrow",t:"ยืม",e:"May I borrow your pen?",et:"ขอยืมปากกาได้ไหม"},
-{w:"Journey",t:"การเดินทาง",e:"Have a safe journey!",et:"เดินทางโดยสวัสดิภาพ"},
-{w:"Receipt",t:"ใบเสร็จ",e:"Could I have the receipt, please?",et:"ขอใบเสร็จได้ไหมครับ"},
-{w:"Luggage",t:"สัมภาระ",e:"My luggage is very heavy.",et:"สัมภาระของฉันหนักมาก"},
-{w:"Direction",t:"ทิศทาง",e:"Can you give me directions?",et:"ช่วยบอกทางหน่อยได้ไหม"},
-{w:"Discount",t:"ส่วนลด",e:"Is there a discount today?",et:"วันนี้มีส่วนลดไหม"},
-{w:"Delay",t:"ความล่าช้า",e:"The flight has a delay.",et:"เที่ยวบินล่าช้า"},
-{w:"Recommend",t:"แนะนำ",e:"What do you recommend?",et:"คุณแนะนำอะไรบ้าง"},
-{w:"Available",t:"ว่าง / มีอยู่",e:"Is this room available?",et:"ห้องนี้ว่างไหม"},
-{w:"Exchange",t:"แลกเปลี่ยน",e:"I want to exchange money.",et:"ฉันอยากแลกเงิน"},
-{w:"Schedule",t:"ตารางเวลา",e:"What is your schedule today?",et:"วันนี้คุณมีตารางอะไรบ้าง"},
-{w:"Customer",t:"ลูกค้า",e:"The customer is waiting.",et:"ลูกค้ากำลังรออยู่"},
-{w:"Improve",t:"พัฒนาให้ดีขึ้น",e:"I want to improve my English.",et:"ฉันอยากพัฒนาภาษาอังกฤษ"},
-{w:"Comfortable",t:"สบาย",e:"This chair is comfortable.",et:"เก้าอี้ตัวนี้นั่งสบาย"},
-{w:"Experience",t:"ประสบการณ์",e:"I have two years of experience.",et:"ฉันมีประสบการณ์สองปี"},
-{w:"Suggestion",t:"ข้อเสนอแนะ",e:"Thank you for your suggestion.",et:"ขอบคุณสำหรับข้อเสนอแนะ"}];
+const CL={biz:"ธุรกิจ · TOEIC",trv:"เดินทาง",life:"ชีวิตประจำวัน",eat:"อาหาร"};
+const tb=s=>s.trim().split("\n").map(l=>l.split("|"));
+const V=tb(`life|Hello|สวัสดี|เฮล-โล|Hello, nice to meet you.|สวัสดี ยินดีที่ได้รู้จัก
+biz|Appointment|นัดหมาย|อะ-พอยท์-เมนท์|I have an appointment at ten.|ฉันมีนัดตอนสิบโมง
+eat|Delicious|อร่อย|ดิ-ลิ-เชิส|This noodle soup is delicious.|ก๋วยเตี๋ยวนี้อร่อย
+trv|Reservation|การจอง|เร-เซอร์-เว-เชิน|I have a reservation for two.|ฉันจองไว้สองที่
+life|Borrow|ยืม|บอร์-โรว์|May I borrow your pen?|ขอยืมปากกาได้ไหม
+trv|Journey|การเดินทาง|เจอร์-นี่|Have a safe journey!|เดินทางโดยสวัสดิภาพ
+biz|Receipt|ใบเสร็จ|รี-ซีท|Could I have the receipt, please?|ขอใบเสร็จได้ไหมครับ
+trv|Luggage|สัมภาระ|ลัก-เกจ|My luggage is very heavy.|สัมภาระของฉันหนักมาก
+trv|Direction|ทิศทาง / เส้นทาง|ดิ-เร็ก-เชิน|Can you give me directions?|ช่วยบอกทางหน่อยได้ไหม
+biz|Discount|ส่วนลด|ดิส-เคานท์|Is there a discount today?|วันนี้มีส่วนลดไหม
+trv|Delay|ความล่าช้า|ดิ-เลย์|The flight has a delay.|เที่ยวบินล่าช้า
+life|Recommend|แนะนำ|เร-คอม-เมนด์|What do you recommend?|คุณแนะนำอะไรบ้าง
+trv|Available|ว่าง / มีอยู่|อะ-เว-ละ-เบิล|Is this room available?|ห้องนี้ว่างไหม
+trv|Exchange|แลกเปลี่ยน|อิกซ์-เชนจ์|I want to exchange money.|ฉันอยากแลกเงิน
+biz|Schedule|ตารางเวลา|สเกด-จูล|What is your schedule today?|วันนี้คุณมีตารางอะไรบ้าง
+biz|Customer|ลูกค้า|คัส-ทะ-เมอร์|The customer is waiting.|ลูกค้ากำลังรออยู่
+life|Improve|พัฒนาให้ดีขึ้น|อิม-พรูฟ|I want to improve my English.|ฉันอยากพัฒนาภาษาอังกฤษ
+life|Comfortable|สบาย|คัม-ฟอร์-ทะ-เบิล|This chair is comfortable.|เก้าอี้ตัวนี้นั่งสบาย
+biz|Experience|ประสบการณ์|อิก-สเปีย-เรียนซ์|I have two years of experience.|ฉันมีประสบการณ์สองปี
+biz|Suggestion|ข้อเสนอแนะ|ซัก-เจส-เชิน|Thank you for your suggestion.|ขอบคุณสำหรับข้อเสนอแนะ
+biz|Deadline|เส้นตาย|เดด-ไลน์|The deadline is Friday.|เส้นตายคือวันศุกร์
+biz|Invoice|ใบแจ้งหนี้|อิน-ว๊อยซ์|Please send me the invoice.|ช่วยส่งใบแจ้งหนี้ให้ฉันด้วย
+biz|Contract|สัญญา|คอน-แทรคท์|We signed the contract yesterday.|เราเซ็นสัญญาเมื่อวาน
+biz|Colleague|เพื่อนร่วมงาน|คอล-ลีก|My colleague will help you.|เพื่อนร่วมงานฉันจะช่วยคุณ
+biz|Applicant|ผู้สมัครงาน|แอพ-พลิ-แคนท์|Each applicant has an interview.|ผู้สมัครทุกคนมีสัมภาษณ์
+biz|Supervisor|หัวหน้างาน|ซู-เพอร์-ไว-เซอร์|Ask your supervisor first.|ถามหัวหน้าก่อน
+biz|Budget|งบประมาณ|บัด-เจ็ท|We are over budget.|เราใช้เกินงบ
+biz|Revenue|รายได้|เร-เว-นิว|Revenue rose by ten percent.|รายได้เพิ่มขึ้นสิบเปอร์เซ็นต์
+biz|Inventory|สินค้าคงคลัง|อิน-เวน-ทอ-รี่|We check inventory every week.|เราเช็กสต็อกทุกสัปดาห์
+biz|Shipment|การจัดส่งสินค้า|ชิพ-เมนท์|The shipment arrives Monday.|สินค้าจะมาถึงวันจันทร์
+biz|Refund|คืนเงิน|รี-ฟันด์|I would like a refund.|ฉันขอคืนเงิน
+biz|Attend|เข้าร่วม|อะ-เท็นด์|Will you attend the meeting?|คุณจะเข้าร่วมประชุมไหม
+biz|Postpone|เลื่อนออกไป|โพสท์-โพน|We had to postpone the trip.|เราต้องเลื่อนทริป
+biz|Confirm|ยืนยัน|คอน-เฟิร์ม|Please confirm your booking.|กรุณายืนยันการจอง
+biz|Submit|ส่ง (เอกสาร)|ซับ-มิท|Submit the form online.|ส่งแบบฟอร์มทางออนไลน์
+biz|Mandatory|บังคับ|แมน-ดะ-ทอ-รี่|Training is mandatory.|การอบรมเป็นข้อบังคับ
+biz|Reschedule|นัดใหม่|รี-สเกด-จูล|Can we reschedule?|เรานัดใหม่ได้ไหม
+biz|Reliable|เชื่อถือได้|รี-ไล-อะ-เบิล|He is a reliable person.|เขาเป็นคนที่พึ่งพาได้
+biz|Urgent|เร่งด่วน|เออร์-เจินท์|It is urgent.|เรื่องนี้ด่วน
+trv|Complimentary|ฟรี (ของแถม)|คอม-พลิ-เมน-ทะ-รี่|Breakfast is complimentary.|อาหารเช้าฟรี
+trv|Itinerary|กำหนดการเดินทาง|ไอ-ทิน-เนอ-รี่|Here is your itinerary.|นี่คือกำหนดการเดินทางของคุณ
+trv|Boarding|การขึ้นเครื่อง|บอร์ด-ดิง|Boarding starts at six.|เริ่มขึ้นเครื่องหกโมง
+trv|Fare|ค่าโดยสาร|แฟร์|The fare is twenty dollars.|ค่าโดยสารยี่สิบดอลลาร์
+trv|Departure|การออกเดินทาง|ดิ-พาร์-เชอร์|Departure is at noon.|ออกเดินทางตอนเที่ยง
+eat|Leftovers|อาหารเหลือ|เลฟท์-โอ-เวอร์ส|Can I take the leftovers home?|ขอห่อกลับบ้านได้ไหม
+eat|Takeout|อาหารซื้อกลับ|เทค-เอาท์|Let us order takeout.|สั่งอาหารกลับบ้านกันเถอะ
+life|Commute|การเดินทางไปทำงาน|คอม-มิวท์|My commute takes an hour.|ฉันเดินทางไปทำงานหนึ่งชั่วโมง
+life|Errand|ธุระเล็กน้อย|เออร์-แรนด์|I have a few errands to run.|ฉันมีธุระต้องไปทำนิดหน่อย
+life|Exhausted|เหนื่อยมาก|อิก-ซอส-ทิด|I am exhausted today.|วันนี้ฉันเหนื่อยมาก
+life|Convenient|สะดวก|คอน-วีน-เยินท์|Is Friday convenient for you?|วันศุกร์สะดวกไหม`).map(([c,w,t,r,e,et])=>({c,w,t,r,e,et}));
+const P=tb(`gr|How's it going?|เป็นไงบ้าง (ทักทายสบาย ๆ)
+gr|Long time no see!|ไม่เจอกันนานเลย
+gr|What have you been up to?|ช่วงนี้ทำอะไรอยู่
+gr|Nice meeting you.|ยินดีที่ได้เจอ
+gr|Take care!|ดูแลตัวเองนะ
+eat|Could we get the check, please?|ขอเช็กบิลหน่อย
+eat|I'll have the same.|ขอเหมือนกัน
+eat|Is this dish spicy?|จานนี้เผ็ดไหม
+eat|Can I get this to go?|ขอห่อกลับได้ไหม
+tr|Excuse me, is this seat taken?|ขอโทษ ที่นั่งนี้ว่างไหม
+tr|How far is it from here?|จากที่นี่ไกลแค่ไหน
+tr|I'm just looking, thanks.|ขอดูเฉย ๆ นะ ขอบคุณ
+tr|Could you take a picture of us?|ช่วยถ่ายรูปให้หน่อยได้ไหม
+wk|Let's touch base next week.|ไว้คุยอัปเดตกันสัปดาห์หน้า
+wk|I'll get back to you on that.|เดี๋ยวฉันตอบกลับเรื่องนั้น
+wk|Could you send me the details?|ช่วยส่งรายละเอียดมาได้ไหม
+wk|I'm running late.|ฉันกำลังจะไปสาย
+sl|No worries!|ไม่เป็นไร ไม่ต้องห่วง
+sl|I'm all set.|ฉันโอเคแล้ว / พร้อมแล้ว
+sl|That makes sense.|ฟังดูมีเหตุผล
+sl|I'm beat.|เหนื่อยแทบแย่`);
+const qs=s=>s.trim().split("\n").map(l=>{const a=l.split("|");return{q:a[0],o:a.slice(1,4),a:+a[4]}});
 const G=[
 {n:"Present Simple",s:["ใช้พูดเรื่องกิจวัตรและข้อเท็จจริง เช่น I work every day.","ประธาน he / she / it เติม -s ที่กริยา: She works here.","ปฏิเสธใช้ do not / does not: He does not work.","คำถามใช้ Do / Does นำหน้า: Does she work here?"]},
 {n:"Past Simple",s:["ใช้เล่าเหตุการณ์ที่จบแล้ว เช่น I visited Chiang Mai.","กริยาปกติเติม -ed: walk → walked","กริยาไม่ปกติต้องจำ: go → went, eat → ate","ปฏิเสธใช้ did not + กริยาช่องแรก: I did not go."]},
@@ -95,11 +148,31 @@ const SC=[
 {n:"ถามทาง",bot:"You look lost. Can I help you?",ch:["Yes, how do I get to the station?","No, thank you."],re:"Go straight, then turn left at the bank."},
 {n:"ซื้อของและต่อราคา",bot:"This bag is 800 baht. Would you like it?",ch:["Is there a discount?","It is too expensive."],re:"Okay, I can do 700 baht for you."},
 {n:"สัมภาษณ์งาน",bot:"Tell me about yourself.",ch:["I have two years of experience.","I want to improve my skills."],re:"Wonderful. When can you start?"}];
-const L={a:["ready","ready"]};
-let st={xp:0,streak:1,done:0,words:{},last:"",lessons:{}};
+X.push(...qs(`The report must be ___ by Friday.|submit|submitted|submitting|1
+Ms. Lee is responsible ___ the budget.|at|for|to|1
+Please ___ me if you cannot attend.|information|inform|informs|1
+The new policy will take ___ next month.|effect|affect|effective|0
+Our sales increased ___ 10 percent last year.|on|in|by|2
+All employees are required to ___ ID badges.|wears|wearing|wear|2`));
+SB.push({t:"ช่วยพูดอีกครั้งได้ไหม",w:["Could","you","say","that","again"]},{t:"ฉันมาที่นี่เพื่อประชุม",w:["I","am","here","for","a","meeting"]},{t:"ขอตัวสักครู่นะครับ",w:["Excuse","me","for","a","moment"]},{t:"เครื่องพิมพ์ไม่ทำงาน",w:["The","printer","is","not","working"]});
+const LQ=tb(`Where can I find the printer?|It is next to the copy room.|Yes, I printed it.|At three o'clock.
+When is the meeting?|Tomorrow at nine.|In the conference room.|Yes, it is.
+Who is in charge of the project?|Ms. Kim is.|It is due Friday.|About ten pages.
+Would you like some coffee?|Yes, please.|It is a good idea to leave.|At the cafe.
+How long will the repair take?|About two hours.|On the second floor.|Yes, it is broken.`);
+const RP1="Notice to all staff: The office will be closed on Monday, June 3, for building maintenance. Employees should work from home and check their email for updates. The office will reopen on Tuesday at 8:30 a.m.";
+const RP2="Hi Mr. Tan, thank you for your order. Unfortunately, the blue chairs are out of stock. We can send the gray ones instead, or give you a full refund. Please reply by Wednesday.";
+const R=[...qs(`Why will the office be closed?|For a holiday|For building maintenance|For a staff meeting|1
+What should employees do on Monday?|Come in late|Visit the building manager|Work from home|2`).map(x=>({...x,p:RP1})),...qs(`What is the email mainly about?|A delayed payment|A problem with an order|A job offer|1
+What can Mr. Tan receive?|A discount coupon|Free delivery|A full refund|2`).map(x=>({...x,p:RP2}))];
+const dn=(o=0)=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5)+o;
+let st={xp:0,days:{},words:{},lessons:{}};
 try{Object.assign(st,JSON.parse(localStorage.getItem("lm")||"{}"))}catch(e){}
+for(const k in st.words)if(typeof st.words[k]!=="object")st.words[k]={b:1,d:0};
 const save=()=>{try{localStorage.setItem("lm",JSON.stringify(st))}catch(e){}};
-(function(){const d=new Date().toDateString();if(st.last!==d){st.last=d;save()}})();
+const today=()=>st.days[dn()]||0;
+function act(){st.days[dn()]=today()+1;save()}
+function streak(){let n=0,d=dn();if(!st.days[d])d--;while(st.days[d]){n++;d--}return n}
 const $=s=>document.querySelector(s),app=$("#app");
 const IC={home:'<path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',vocab:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8"/>',lessons:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2zM4 19V5"/>',practice:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>'};
 const TABS=[["home","Home"],["vocab","Vocabulary"],["lessons","Lessons"],["practice","Practice"],["profile","Profile"]];
@@ -108,34 +181,40 @@ const sub={};
 function go(t){tab=t;try{history.replaceState(null,"","#"+t)}catch(e){}render();scrollTo(0,0)}
 function nav(){$("#nav").innerHTML=TABS.map(([k,l])=>`<button onclick="go('${k}')" ${k===tab?'aria-current="page"':''}><svg viewBox="0 0 24 24">${IC[k]}</svg>${l}</button>`).join("")}
 function speak(t,r){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=r||.9;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-function xp(n){st.xp+=n;save()}
+function xp(n){st.xp+=n;act()}
 function render(){nav();({home,vocab,lessons,practice,profile})[tab]()}
 /* HOME */
-function home(){const k=Object.keys(st.words).length;
-app.innerHTML=`<p class="mut">สวัสดี 👋 วันนี้เรียนต่อกันเลย</p><h1>LinguaMaster</h1>
-<div class="card"><div class="row sp"><b>เป้าหมายวันนี้</b><span class="mut">${Math.min(st.done,5)}/5 ข้อ</span></div><div class="bar" style="margin-top:10px"><i style="width:${Math.min(st.done,5)*20}%"></i></div></div>
-<div class="grid"><div class="card"><div class="stat">${st.streak}</div><span class="mut">วันติดต่อกัน</span></div><div class="card"><div class="stat">${st.xp}</div><span class="mut">XP สะสม</span></div></div>
-<button class="pri big" onclick="go('vocab')">เรียนคำศัพท์ต่อ (${k}/${V.length} คำ)</button>
+function home(){const t=Math.min(today(),10),due=V.filter(c=>st.words[c.w]&&st.words[c.w].d<=dn()).length,nw=V.filter(c=>!st.words[c.w]).length;
+app.innerHTML=`<p class="mut">สวัสดี 👋 วันนี้เรียนต่อกันเลย</p><h1>LinguaMaster</h1><p class="mut">อังกฤษในชีวิตจริง และเตรียมสอบ TOEIC</p>
+<div class="card"><div class="row sp"><b>เป้าหมายวันนี้</b><span class="mut">${t}/10</span></div><div class="bar" style="margin-top:10px"><i style="width:${t*10}%"></i></div></div>
+<div class="grid"><div class="card"><div class="stat">${streak()}</div><span class="mut">วันติดต่อกัน</span></div><div class="card"><div class="stat">${st.xp}</div><span class="mut">XP สะสม</span></div></div>
+<button class="pri big" style="margin-top:12px" onclick="go('vocab')">คำศัพท์ · ทบทวน ${due} · ใหม่ ${nw}</button>
+<button class="big" onclick="go('practice')">ฝึกแบบ TOEIC (อ่าน เขียน ฟัง พูด)</button>
 <h2>สถานการณ์จำลอง</h2>${SC.map((s,i)=>`<button class="big" onclick="sub.sc=${i};go('lessons');scen()">💬 ${s.n}</button>`).join("")}`}
 /* VOCAB */
-let vi=0,vs=false;
-function vocab(){const c=V[vi];
-app.innerHTML=`<h1>คำศัพท์</h1><p class="mut">ปัดซ้าย = ยังไม่จำ · ปัดขวา = จำได้ (${vi+1}/${V.length})</p>
-<div class="card fc" id="fc"><div class="w">${c.w}</div>
-${vs?`<p style="font-size:20px;margin-top:8px">${c.t}</p><p class="mut" style="margin-top:12px">${c.e}<br>${c.et}</p>`:""}</div>
-<div class="row" style="margin-top:12px"><button style="flex:1" onclick="speak(V[vi].w)">🔊 ฟังเสียง</button><button style="flex:1" onclick="vs=!vs;vocab()">${vs?"ซ่อนคำแปล":"แสดงคำแปล"}</button></div>
+const IV=[0,1,3,7,14,30];let vs=false;
+function mkq(){const t=dn();sub.vq=[...V.filter(c=>st.words[c.w]&&st.words[c.w].d<=t),...V.filter(c=>!st.words[c.w]).slice(0,10)]}
+function vocab(){if(!sub.vq)mkq();const q=sub.vq;
+if(!q.length){app.innerHTML=`<h1>คำศัพท์</h1><div class="card"><b>ทบทวนครบแล้วสำหรับวันนี้ 🎉</b><p class="mut">คำที่ตอบไม่ได้จะกลับมาถามตามช่วงเวลา (1, 3, 7, 14, 30 วัน)</p></div><button class="big" onclick="mkq();vocab()">ตรวจหาคำใหม่หรือคำที่ถึงเวลาทบทวน</button>`;return}
+const c=q[0];
+app.innerHTML=`<h1>คำศัพท์</h1><p class="mut">ปัดซ้าย = ยังไม่จำ · ปัดขวา = จำได้ · เหลือ ${q.length} ใบ · เรียนแล้ว ${Object.keys(st.words).length}/${V.length}</p>
+<div class="card fc" id="fc"><span class="tag">${CL[c.c]}</span><div class="w">${c.w}</div><p class="mut">อ่านว่า ${c.r}</p>
+${vs?`<p style="font-size:20px;margin-top:8px">${c.t}</p><p style="margin-top:12px">${c.e}</p><p class="mut">${c.et}</p>`:""}</div>
+<div class="row" style="margin-top:12px"><button style="flex:1" onclick="speak(sub.vq[0].w)">🔊 คำ</button><button style="flex:1" onclick="speak(sub.vq[0].e)">🔊 ประโยค</button><button style="flex:1" onclick="vs=!vs;vocab()">${vs?"ซ่อน":"คำแปล"}</button></div>
 <div class="row" style="margin-top:10px"><button style="flex:1" onclick="swipe(-1)">✗ ยังไม่จำ</button><button class="pri" style="flex:1" onclick="swipe(1)">✓ จำได้</button></div>`;
 const el=$("#fc");let x0=null,dx=0;
 el.onpointerdown=e=>{x0=e.clientX;el.setPointerCapture(e.pointerId)};
 el.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;el.style.transform=`translateX(${dx}px) rotate(${dx/20}deg)`;el.style.transition="none"};
 el.onpointerup=()=>{if(x0===null)return;x0=null;el.style.transition="";if(Math.abs(dx)>80){swipe(dx>0?1:-1)}else{el.style.transform=""}dx=0};
-el.onclick=()=>{if(Math.abs(dx)<5){speak(V[vi].w)}}}
-function swipe(d){if(d>0){st.words[V[vi].w]=1;xp(5)}save();vi=(vi+1)%V.length;vs=false;vocab()}
+el.onclick=()=>{if(Math.abs(dx)<5)speak(sub.vq[0].w)}}
+function swipe(d){const c=sub.vq.shift(),t=dn(),s=st.words[c.w]||{b:0,d:t};
+if(d>0){s.b=Math.min(s.b+1,5);s.d=t+IV[s.b];xp(5)}else{s.b=0;s.d=t;sub.vq.push(c);act()}
+st.words[c.w]=s;save();vs=false;vocab()}
 /* LESSONS */
 function lessons(){
 if(sub.sc!=null&&sub.chat)return scen();
 app.innerHTML=`<h1>บทเรียน</h1><h2>ไวยากรณ์</h2>${G.map((g,i)=>`<button class="big" onclick="gram(${i},0)">📘 ${g.n} ${st.lessons[g.n]?'<span class="tag">เรียนแล้ว</span>':''}</button>`).join("")}
-<h2>สถานการณ์จำลอง</h2>${SC.map((s,i)=>`<button class="big" onclick="sub.sc=${i};scen()">💬 ${s.n}</button>`).join("")}`}
+<h2>วลีใช้จริง</h2><button class="big" onclick="phr()">🗣️ วลีที่เจ้าของภาษาใช้จริง</button><h2>สถานการณ์จำลอง</h2>${SC.map((s,i)=>`<button class="big" onclick="sub.sc=${i};scen()">💬 ${s.n}</button>`).join("")}`}
 function gram(i,s){const g=G[i];const last=s===g.s.length-1;
 app.innerHTML=`<button onclick="lessons()">← กลับ</button><h1 style="margin-top:12px">${g.n}</h1><p class="mut">ส่วนที่ ${s+1} จาก ${g.s.length}</p>
 <div class="bar"><i style="width:${(s+1)/g.s.length*100}%"></i></div>
@@ -148,32 +227,43 @@ app.innerHTML=`<button onclick="sub.chat=false;sub.sc=null;lessons()">← กล
 ${sub.step===0?`<div class="mut" style="margin-top:14px">เลือกคำตอบ:</div>${s.ch.map((c,i)=>`<button class="big" onclick="reply(${i})">${c}</button>`).join("")}`:`<p class="mut" style="margin-top:14px">จบบทสนทนา (+10 XP)</p>`}`;
 scrollTo(0,document.body.scrollHeight)}
 function reply(i){const s=SC[sub.sc];sub.log.push(["me",s.ch[i]],["bot",s.re]);sub.step=1;xp(10);speak(s.re);drawChat()}
+const PC=[["gr","ทักทาย"],["eat","ร้านอาหาร"],["tr","เดินทาง/ช้อป"],["wk","ที่ทำงาน"],["sl","ภาษาพูด"]];
+function phr(){const c=sub.pc||"gr";
+app.innerHTML=`<button onclick="lessons()">← กลับ</button><h1 style="margin-top:12px">วลีใช้จริง</h1><p class="mut">แตะเพื่อฟังเสียง</p><div class="tabs">${PC.map(([k,l])=>`<button class="${k===c?"on":""}" onclick="sub.pc='${k}';phr()">${l}</button>`).join("")}</div>${P.filter(p=>p[0]===c).map(p=>`<button class="big" onclick="speak(this.dataset.t)" data-t="${p[1]}"><b>${p[1]}</b><br><span class="mut">${p[2]}</span></button>`).join("")}`}
 /* PRACTICE */
-const PT=[["ex","แบบฝึกหัด"],["sb","เรียงประโยค"],["ls","ฟัง"],["sp","พูด"]];
+const PT=[["ex","ข้อสอบ Part 5"],["rd","อ่าน"],["wr","เขียน"],["ls","ฟัง Part 2"],["wd","ฟังคำ"],["sb","เรียงประโยค"],["sp","พูด"]];
 function practice(){const m=sub.pm||"ex";
-app.innerHTML=`<h1>แบบฝึกหัด</h1><div class="tabs">${PT.map(([k,l])=>`<button class="${k===m?"on":""}" onclick="sub.pm='${k}';sub.qi=0;sub.picked=[];practice()">${l}</button>`).join("")}</div><div id="pb"></div>`;
-({ex:pEx,sb:pSb,ls:pLs,sp:pSp})[m]()}
-function pEx(){const i=sub.qi||0;if(i>=X.length){$("#pb").innerHTML=`<div class="card"><h2 style="margin-top:0">ครบแล้ว 🎉</h2><p>ทำได้ ${sub.sc2||0}/${X.length} ข้อ</p></div><button class="pri big" style="text-align:center" onclick="sub.qi=0;sub.sc2=0;practice()">ทำอีกครั้ง</button>`;return}
-const q=X[i];$("#pb").innerHTML=`<div class="card"><b>${q.q}</b></div>${q.o.map((o,j)=>`<button class="big" id="o${j}" onclick="ans(${j})">${o}</button>`).join("")}`}
-function ans(j){const q=X[sub.qi];document.querySelectorAll(".big").forEach(b=>b.disabled=true);
-$("#o"+q.a).classList.add("ok");if(j===q.a){sub.sc2=(sub.sc2||0)+1;xp(5)}else $("#o"+j).classList.add("bad");st.done++;save();
-setTimeout(()=>{sub.qi++;pEx()},900)}
+app.innerHTML=`<h1>แบบฝึกหัด</h1><div class="tabs">${PT.map(([k,l])=>`<button class="${k===m?"on":""}" onclick="sub.pm='${k}';sub.qi=0;sub.sc2=0;sub.picked=[];practice()">${l}</button>`).join("")}</div><div id="pb"></div>`;
+({ex:()=>pEx(X),rd:()=>pEx(R),wr:pWr,ls:pQa,wd:pLs,sb:pSb,sp:pSp})[m]()}
+function pEx(L){L=L||X;sub.cl=L;const i=sub.qi||0;
+if(i>=L.length){$("#pb").innerHTML=`<div class="card"><h2 style="margin-top:0">ครบแล้ว 🎉</h2><p>ทำได้ ${sub.sc2||0}/${L.length} ข้อ</p></div><button class="pri big" style="text-align:center" onclick="sub.qi=0;sub.sc2=0;practice()">ทำอีกครั้ง</button>`;return}
+const q=L[i];$("#pb").innerHTML=`${q.p?`<div class="card mut">${q.p}</div>`:""}<div class="card"><b>${q.q}</b></div>${q.o.map((o,j)=>`<button class="big" id="o${j}" onclick="ans(${j})">${o}</button>`).join("")}`}
+function ans(j){const q=sub.cl[sub.qi];document.querySelectorAll(".big").forEach(b=>b.disabled=true);
+$("#o"+q.a).classList.add("ok");if(j===q.a){sub.sc2=(sub.sc2||0)+1;xp(5)}else{$("#o"+j).classList.add("bad");act()}
+setTimeout(()=>{sub.qi++;pEx(sub.cl)},900)}
+function pWr(){const q=SB[(sub.qi||0)%SB.length];
+$("#pb").innerHTML=`<div class="card"><p class="mut">เขียนเป็นภาษาอังกฤษ</p><b>${q.t}</b></div><div class="send"><input id="wi" autocapitalize="none" autocomplete="off" placeholder="พิมพ์ที่นี่"></div><button class="pri big" style="text-align:center;margin-top:12px" onclick="wchk()">ตรวจคำตอบ</button><p id="fb"></p>`}
+function wchk(){const q=SB[(sub.qi||0)%SB.length],n=s=>s.toLowerCase().replace(/[^a-z ]/g,"").replace(/ +/g," ").trim(),ok=n($("#wi").value)===n(q.w.join(" "));
+$("#fb").innerHTML=ok?"✓ ถูกต้อง!":"เฉลย: "+q.w.join(" ");if(ok)xp(10);else act();setTimeout(()=>{sub.qi=(sub.qi||0)+1;pWr()},ok?1000:2500)}
+function pQa(){const i=(sub.qi||0)%LQ.length,[q,c,a,b]=LQ[i],k=i%3,o=[a,b];o.splice(k,0,c);
+$("#pb").innerHTML=`<div class="card" style="text-align:center"><p class="mut">TOEIC Part 2 · ฟังคำถามแล้วเลือกคำตอบที่เหมาะสม</p><button class="pri" style="width:96px;height:96px;border-radius:50%;font-size:36px" onclick="speak(LQ[${i}][0])" aria-label="เล่นเสียง">▶</button></div>${o.map((t,j)=>`<button class="big" onclick="qaAns(this,${j===k})">${t}</button>`).join("")}`}
+function qaAns(b,ok){b.disabled=true;b.classList.add(ok?"ok":"bad");if(ok){xp(5);setTimeout(()=>{sub.qi=(sub.qi||0)+1;pQa()},1000)}else act()}
 function pSb(){const i=(sub.qi||0)%SB.length,q=SB[i];sub.picked=sub.picked||[];
 const pool=[...q.w].map((w,k)=>[w,k]).sort((a,b)=>(a[1]*7+3)%5-(b[1]*7+3)%5);
 $("#pb").innerHTML=`<div class="card"><b>${q.t}</b></div><div class="slot">${sub.picked.map((k,n)=>`<button class="chip pri" onclick="sub.picked.splice(${n},1);pSb()">${q.w[k]}</button>`).join("")||'<span class="mut">แตะคำเพื่อเรียงประโยค</span>'}</div>
 <div class="chips">${pool.filter(p=>!sub.picked.includes(p[1])).map(p=>`<button class="chip" onclick="sub.picked.push(${p[1]});pSb()">${p[0]}</button>`).join("")}</div>
 <button class="pri big" style="text-align:center" onclick="chk()">ตรวจคำตอบ</button><p id="fb" class="mut"></p>`}
 function chk(){const q=SB[(sub.qi||0)%SB.length];const ok=sub.picked.length===q.w.length&&sub.picked.every((k,n)=>k===n);
-$("#fb").innerHTML=ok?"✓ ถูกต้อง! "+q.w.join(" "):"ยังไม่ถูก ลองเรียงใหม่";if(ok){xp(10);st.done++;save();speak(q.w.join(" "));setTimeout(()=>{sub.qi=(sub.qi||0)+1;sub.picked=[];pSb()},1400)}}
+$("#fb").innerHTML=ok?"✓ ถูกต้อง! "+q.w.join(" "):"ยังไม่ถูก ลองเรียงใหม่";if(ok){xp(10);save();speak(q.w.join(" "));setTimeout(()=>{sub.qi=(sub.qi||0)+1;sub.picked=[];pSb()},1400)}}
 function pLs(){const i=sub.ln||0,w=V[i%V.length].w;sub.lw=w;
 const o=[w,V[(i+2)%V.length].w,V[(i+5)%V.length].w].sort((a,b)=>(a.length*3+a.charCodeAt(0))%7-(b.length*3+b.charCodeAt(0))%7);
 $("#pb").innerHTML=`<div class="card" style="text-align:center"><p class="mut">กดฟังแล้วเลือกคำที่ได้ยิน (ข้อ ${i%V.length+1}/${V.length})</p><button class="pri" style="width:96px;height:96px;border-radius:50%;font-size:36px" onclick="speak(sub.lw)" aria-label="เล่นเสียง">▶</button>
 <div class="row" style="justify-content:center;margin-top:12px"><button onclick="speak(sub.lw,.5)">ช้า</button><button onclick="speak(sub.lw)">ปกติ</button></div></div>
 ${o.map(x=>`<button class="big" onclick="lsAns(this,'${x}')">${x}</button>`).join("")}`}
-function lsAns(b,w){const ok=w===sub.lw;b.classList.add(ok?"ok":"bad");if(ok){xp(5);st.done++;save();setTimeout(()=>{sub.ln=(sub.ln||0)+1;pLs()},900)}}
+function lsAns(b,w){const ok=w===sub.lw;b.classList.add(ok?"ok":"bad");if(ok){xp(5);save();setTimeout(()=>{sub.ln=(sub.ln||0)+1;pLs()},900)}}
 let mr,chunks=[];
-function pSp(){const w=V[(sub.qi||0)%V.length];$("#pb").innerHTML=`<div class="card" style="text-align:center"><p class="mut">พูดตามคำนี้</p><div class="w" style="font-size:34px;font-weight:700">${w.w}</div><p class="mut">${w.t}</p><button onclick="speak('${w.w}')">🔊 ฟังต้นฉบับ</button></div>
-<button class="pri big" style="text-align:center" id="rec" onclick="rec()">🎙 กดเพื่อบันทึกเสียง</button><audio id="au" controls style="width:100%;margin-top:10px;display:none"></audio><p id="fb" class="mut"></p>`}
+function pSp(){const p=P[(sub.qi||0)%P.length],w={w:p[1],t:p[2]};$("#pb").innerHTML=`<div class="card" style="text-align:center"><p class="mut">พูดตามคำนี้</p><div style="font-size:24px;font-weight:700">${w.w}</div><p class="mut">${w.t}</p><button onclick="speak(this.dataset.t)" data-t="${w.w}">🔊 ฟังต้นฉบับ</button></div>
+<button class="pri big" style="text-align:center" id="rec" onclick="rec()">🎙 กดเพื่อบันทึกเสียง</button><button class="big" style="text-align:center" onclick="sub.qi=(sub.qi||0)+1;pSp()">วลีถัดไป →</button><audio id="au" controls style="width:100%;margin-top:10px;display:none"></audio><p id="fb" class="mut"></p>`}
 async function rec(){const b=$("#rec");
 if(mr&&mr.state==="recording"){mr.stop();return}
 try{const s=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(s);chunks=[];
@@ -182,13 +272,13 @@ mr.onstop=()=>{s.getTracks().forEach(t=>t.stop());const a=$("#au");a.src=URL.cre
 mr.start();b.textContent="⏹ หยุดบันทึก"}catch(e){$("#fb").textContent="ไม่สามารถใช้ไมโครโฟนได้ กรุณาอนุญาตสิทธิ์ในเบราว์เซอร์"}}
 /* PROFILE */
 let dip=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();dip=e;if(tab==="profile")profile()});
-function profile(){const days=["จ","อ","พ","พฤ","ศ","ส","อา"],v=[2,3,1,4,5,Math.min(st.done,5),0],mx=5;
+function profile(){const nm=["อา","จ","อ","พ","พฤ","ศ","ส"],O=[6,5,4,3,2,1,0],v=O.map(o=>st.days[dn(-o)]||0),days=O.map(o=>nm[new Date(Date.now()-o*864e5).getDay()]),mx=Math.max(5,...v);
 const ios=/iphone|ipad/i.test(navigator.userAgent);
-app.innerHTML=`<h1>โปรไฟล์</h1><div class="grid"><div class="card"><div class="stat">${st.xp}</div><span class="mut">XP</span></div><div class="card"><div class="stat">${Object.keys(st.words).length}</div><span class="mut">คำที่จำได้</span></div></div>
-<h2>ความก้าวหน้าสัปดาห์นี้</h2><div class="card"><svg viewBox="0 0 280 120" width="100%" role="img" aria-label="กราฟแท่งจำนวนข้อที่ทำต่อวัน">${v.map((n,i)=>`<rect x="${i*40+8}" y="${100-n/mx*90}" width="24" height="${n/mx*90}" rx="6" fill="var(--ac)" opacity="${i===5?1:.45}"/><text x="${i*40+20}" y="116" font-size="11" text-anchor="middle" fill="var(--mut)">${days[i]}</text>`).join("")}</svg></div>
+app.innerHTML=`<h1>โปรไฟล์</h1><div class="grid"><div class="card"><div class="stat">${st.xp}</div><span class="mut">XP</span></div><div class="card"><div class="stat">${streak()}</div><span class="mut">วันติดต่อกัน</span></div></div><p class="mut">เรียนแล้ว ${Object.keys(st.words).length}/${V.length} คำ</p>
+<h2>จำนวนกิจกรรม 7 วันล่าสุด</h2><div class="card"><svg viewBox="0 0 280 120" width="100%" role="img" aria-label="กราฟแท่งจำนวนข้อที่ทำต่อวัน">${v.map((n,i)=>`<rect x="${i*40+8}" y="${100-n/mx*90}" width="24" height="${n/mx*90}" rx="6" fill="var(--ac)" opacity="${i===6?1:.45}"/><text x="${i*40+20}" y="116" font-size="11" text-anchor="middle" fill="var(--mut)">${days[i]}</text>`).join("")}</svg></div>
 <h2>ติดตั้งแอป</h2><div class="card"><p>${navigator.onLine?"🟢 ออนไลน์":"🟠 ออฟไลน์ — ความก้าวหน้าบันทึกในเครื่อง"}</p>
 ${dip?`<button class="pri big" style="text-align:center" onclick="dip.prompt()">เพิ่มไปที่หน้าจอหลัก</button>`:`<p class="mut">${ios?"iPhone: กดปุ่มแชร์ใน Safari แล้วเลือก “เพิ่มไปยังหน้าจอโฮม”":"Android: เปิดเมนู Chrome แล้วเลือก “ติดตั้งแอป”"}</p>`}</div>
-<button class="big" onclick="if(confirm('ล้างความก้าวหน้าทั้งหมด?')){st={xp:0,streak:1,done:0,words:{},last:'',lessons:{}};save();profile()}">รีเซ็ตความก้าวหน้า</button>`}
+<button class="big" onclick="if(confirm('ล้างความก้าวหน้าทั้งหมด?')){st={xp:0,days:{},words:{},lessons:{}};sub.vq=null;save();profile()}">รีเซ็ตความก้าวหน้า</button>`}
 addEventListener("online",()=>tab==="profile"&&profile());addEventListener("offline",()=>tab==="profile"&&profile());
 addEventListener("hashchange",()=>{const t=location.hash.slice(1);if(TABS.some(x=>x[0]===t)&&t!==tab){tab=t;render()}});
 render();
